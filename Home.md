@@ -14,4 +14,5 @@
      **@param destroyOnLimit** If true, the spawner destroys itself once spawnLimit is reached. (DEFAULT = FALSE)
 
 Example: To spawn up Skaletons every 20 ticks when a player is up to 15 blocks away until there are 5 Skeletons present and detroys itself when 20 Zombies have been spawned in total
+
 _**/getspawner SKELETON 15 5 40 true**_
