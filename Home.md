@@ -3,7 +3,7 @@
 
 
 ## Command: 
-/getspawner [entityType] [radius] [limit] [interval]
+/getspawner [entityType] [radius] [limit] [interval] [spawnLimit] [destroyOnLimit]
 
 ## Parameters:
      **@param type**           The entity type to spawn. (DEFAULT = ZOMBIE)
