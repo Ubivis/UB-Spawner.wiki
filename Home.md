@@ -9,7 +9,7 @@ SpawnerPlugin is a customizable Minecraft plugin that allows server administrato
 - Conditions like player proximity, concurrent spawns, spawn intervals, and spawn limits
 - Language file support (multi-language support from `/lang` directory)
 - Configurable default values
-- Admin commands to get spawner items, list placed spawners, and reload configuration
+- Admin commands to get spawner items, list placed spawners with removal buttons, and reload configuration
 
 ---
 
@@ -25,6 +25,7 @@ SpawnerPlugin is a customizable Minecraft plugin that allows server administrato
 
 ### `/listspawners`
 - **Description:** Lists all active spawners with their location, entity type, and spawn limit.
+- **Feature:** Each spawner entry includes a clickable button to remove the spawner from the world.
 
 ### `/spawner reload`
 - **Description:** Reloads the configuration and language files.
@@ -62,6 +63,7 @@ spawner_received: "Spawner received!"
 no_spawners: "No spawners placed."
 spawner_list_header: "Active Spawners:"
 spawner_list_entry: "- Location: {location}, Entity: {entity}, MaxSpawns: {limit}"
+spawner_remove_button: "Remove"
 ```
 Supported Languages:
 - English (en)
@@ -88,7 +90,7 @@ Supported Languages:
 
 ## Removal
 - Spawners are automatically removed when they reach their spawn limit.
-- Currently, there is no manual removal command other than breaking the block at the spawner’s location.
+- Spawners can be manually removed via the **`/listspawners`** command by clicking the **[Remove]** button next to each entry.
 
 ---
 
@@ -99,4 +101,3 @@ Supported Languages:
 
 ## Support
 If you encounter issues, please submit them to the GitHub repository under the **Issues** tab.
-
