@@ -1,83 +1,102 @@
-# Spawner Plugin Wiki
+# SpawnerPlugin Wiki
 
 ## Overview
-The **Spawner Plugin** allows Minecraft server admins to create configurable mob spawners with conditions such as player proximity, entity limits, spawn intervals, and optional self-destruction upon reaching a spawn limit.
+SpawnerPlugin is a customizable Minecraft plugin that allows server administrators to create invisible spawners with various conditions such as player proximity, spawn intervals, and maximum spawn limits. The spawners are represented by invisible ArmorStands and can be fully configured using commands and a settings file.
 
 ## Features
-- **Custom Spawners**: Admins can create spawners using a command.
-- **Configurable Conditions**:
-  - Entity type
-  - Activation radius
-  - Active spawn limit
-  - Spawn interval
-  - Total spawn limit
-  - Auto-destruction upon reaching the spawn limit
-- **Tab Completion**: Supports suggestions for all parameters while typing commands.
-- **Multi-Language Support**: Messages are stored in language files and configurable.
+- Create custom spawners with configurable parameters
+- Invisible ArmorStand spawners
+- Conditions like player proximity, concurrent spawns, spawn intervals, and spawn limits
+- Language file support (multi-language support from `/lang` directory)
+- Configurable default values
+- Admin commands to get spawner items, list placed spawners, and reload configuration
 
 ---
 
 ## Commands
-### **/getspawner** *(Admin Command)*
-**Usage:**
-```
-/getspawner <entity> <radius> <activeLimit> <interval> <spawnLimit> <destroyOnLimit>
-```
-**Parameters:**
-- `<entity>`: The type of entity to spawn. *(Auto-completes with valid entity names.)*
-- `<radius>`: Activation radius in blocks.
-- `<activeLimit>`: Maximum number of spawned entities allowed at once.
-- `<interval>`: Spawn interval in ticks.
-- `<spawnLimit>`: Total number of spawns before destruction. `0` for unlimited.
-- `<destroyOnLimit>`: `true/false` - Whether the spawner should be destroyed after reaching spawn limit.
+### `/getspawner <entityType> <activationRadius> <concurrentSpawns> <spawnInterval> <maxSpawns>`
+- **Description:** Gives an admin a spawner item with the specified settings.
+- **Parameters:**
+  - `entityType` (e.g., `ZOMBIE`, `CREEPER`): The entity to spawn.
+  - `activationRadius` (integer): Number of blocks within which a player must be for the spawner to activate.
+  - `concurrentSpawns` (integer): Maximum number of entities this spawner can have active at the same time.
+  - `spawnInterval` (integer, seconds): Time interval between spawns.
+  - `maxSpawns` (integer): Maximum number of entities this spawner can spawn before removing itself.
 
-Example:
-```
-/getspawner ZOMBIE 20 10 40 50 true
-```
-*(Creates a spawner for zombies with a 20-block radius, max 10 entities, spawns every 40 ticks, destroys itself after 50 spawns.)*
+### `/listspawners`
+- **Description:** Lists all active spawners with their location, entity type, and spawn limit.
 
-### **/listspawners** *(Admin Command)*
-Displays a list of all active spawners with their settings.
-
-### **Destroying Spawners**
-To destroy a spawner, simply right-click it while sneaking.
+### `/spawner reload`
+- **Description:** Reloads the configuration and language files.
+- **Permission:** `spawnerplugin.admin`
 
 ---
 
 ## Configuration
-### **config.yml**
+Located in `plugins/SpawnerPlugin/config.yml`:
 ```yaml
-language: "en"  # Set the language file
+language: "en"
+default_entityType: "ZOMBIE"
+default_activationRadius: 10
+default_concurrentSpawns: 5
+default_spawnInterval: 10
+default_maxSpawns: 50
 ```
 
-### **Language Files** *(Located in `plugins/SpawnerPlugin/language_<lang>.yml`)*
+---
+
+## Language Files
+Language files are stored in the `plugins/SpawnerPlugin/lang` directory. The file format is `language_<code>.yml` (e.g., `language_en.yml`).
+
 Example `language_en.yml`:
 ```yaml
-no_spawners: "&cNo spawners have been placed."
-spawner_list_header: "&6--- Spawner List ---"
-spawner_list_entry: "&eSpawner at {location} -> &bEntity: {entity} &a(Limit: {limit})"
-spawner_removed: "&cSpawner removed at {location}."
-command_only_players: "&cOnly players can execute this command."
-spawner_received: "&aYou received a custom spawner!"
-spawner_item_name: "&6Custom Spawner"
+command_only_players: "This command can only be executed by a player."
+getspawner_invalid_entity: "Invalid entity type!"
+spawner_item_name: "Spawner"
+spawner_lore_entity: "Entity: {entity}"
+spawner_lore_radius: "Activation Radius: {radius}"
+spawner_lore_concurrent: "Concurrent Spawns: {concurrent}"
+spawner_lore_interval: "Spawn Interval (seconds): {interval}"
+spawner_lore_maxspawns: "Max Spawns: {maxspawns}"
+spawner_received: "Spawner received!"
+no_spawners: "No spawners placed."
+spawner_list_header: "Active Spawners:"
+spawner_list_entry: "- Location: {location}, Entity: {entity}, MaxSpawns: {limit}"
 ```
+Supported Languages:
+- English (en)
+- German (de)
+- Italian (it)
+- Korean (ko)
+- Simplified Chinese (zh_cn)
+- Spanish (es)
+- Russian (ru)
 
 ---
 
-## Installation
-1. Download the latest `SpawnerPlugin.jar`.
-2. Place it in your server's `plugins/` folder.
-3. Restart the server.
-4. Edit `config.yml` and language files as needed.
-5. Use `/getspawner` to create custom spawners!
+## Permissions
+- `spawnerplugin.admin`: Allows access to `/spawner reload` command.
 
 ---
 
-## Future Features
-- GUI-based configuration
-- More conditions for spawning
-- Integration with permission systems
+## Placing Spawners
+1. Use `/getspawner` to obtain a spawner item.
+2. Right-click on any block to place the invisible spawner (represented by an ArmorStand).
+3. The spawner will spawn entities according to the specified conditions.
 
-For issues and suggestions, visit the **GitHub Issues** page.
+---
+
+## Removal
+- Spawners are automatically removed when they reach their spawn limit.
+- Currently, there is no manual removal command other than breaking the block at the spawner’s location.
+
+---
+
+## Compatibility
+- Built for Minecraft **1.21.4** with Paper API
+
+---
+
+## Support
+If you encounter issues, please submit them to the GitHub repository under the **Issues** tab.
 
