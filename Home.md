@@ -1,7 +1,7 @@
 # SpawnerPlugin Wiki
 
 ## Language Selection
-[[English](#english)](#english) | [[German](#deutsch)](#deutsch) | [[Korean](#korean)](#korean)
+[[English](#english)] | [[German](#deutsch)] | [[Korean](#korean)]
 
 ---
 
