@@ -1,7 +1,7 @@
 # SpawnerPlugin Wiki
 
 ## Language Selection
-[[English](https://chatgpt.com/c/67acafa3-a20c-8008-9e75-a84f73f0e3f0#english)](#english) | [[German](https://chatgpt.com/c/67acafa3-a20c-8008-9e75-a84f73f0e3f0#deutsch)](#deutsch) | [[Korean](https://chatgpt.com/c/67acafa3-a20c-8008-9e75-a84f73f0e3f0#korean)](#korean)
+[[English](#english)](#english) | [[German](#deutsch)](#deutsch) | [[Korean](#korean)](#korean)
 
 ---
 
