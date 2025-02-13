@@ -73,6 +73,7 @@ Supported Languages:
 - Simplified Chinese (zh_cn)
 - Spanish (es)
 - Russian (ru)
+- Klingon (tlh) (Manual download here, or will be bundled on the next release)
 
 ---
 
